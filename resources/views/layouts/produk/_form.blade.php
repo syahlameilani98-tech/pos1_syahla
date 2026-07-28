@@ -52,7 +52,7 @@
     <label>Stok</label><br>
     <input type="number" name="stock"
             class="form-control @error('stock') is-invalid @enderror"
-            value="{{ old('stock') ?? '' }}">
+            value="{{ old('stock' ?? '')}}">
             @error('stock')
             <div class="invalid-feedback">
                 {{ $message }}

@@ -9,7 +9,7 @@
 <h1>Halaman Users</h1>
 <a href="{{ route('admin.users.create') }}"  class="btn btn-primary">Create</a>
 
-<form action="{{ route('admin.users') }}" method="GET" class="mb-3">
+<form action="{{ route('admin.users.index') }}" method="GET" class="mb-3">
     <div class="input-group">
         <input
         type="text"

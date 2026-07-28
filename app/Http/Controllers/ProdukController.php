@@ -14,7 +14,9 @@ class ProdukController extends Controller
      */
     public function index(SearchRequest $request)
     {
-        $keyword = $request->input('search');
+        $product = Produk::latest()->paginate(10)->withQueryString();
+
+         $keyword = $request->input('search');
 
         if($keyword) {
             $products = Produk::when($keyword, function ($query) use ($keyword) {
@@ -26,14 +28,15 @@ class ProdukController extends Controller
         } else {
             $products = Produk::latest()->paginate(10)->withQueryString();
         }
+         return view('produk.index', compact('product'));
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function edit(Produk $produk)
     {
-        return view('produk.create');
+        return view('produk.edit', compact('produk'));
     }
 
     /**

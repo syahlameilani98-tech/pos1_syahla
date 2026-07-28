@@ -39,10 +39,15 @@
     </tr>
 </thead>
 <tbody>
-    @forelse ($products as $product)
+    @forelse ($products as $products)
     <tr>
-    <th scope="row">{{ $products->firstItem() + $loop->index }}</th>
-    <td>{{ $product->user->name }}</td>
+    <th scope="row">{{ $products->firstitem() + $loop->index }}</th>
+    <td>{{ $product->user->name}}</td>
+    <td>{{ $product->foto }}</td>
+    <td>{{ $product->nama }}</td>
+    <td>{{ $product->harga_beli }}</td>
+    <td>{{ $product->harga_jual }}</td>
+    <td>{{ $product->stok }}</td>
     <td>
         <img src="{{ asset('stroge/'. $product->foto) }}"
                 width="100"

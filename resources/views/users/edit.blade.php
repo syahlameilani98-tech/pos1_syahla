@@ -6,7 +6,7 @@
 <h4>Edit User</h4>
 
 <form action="{{ route('admin.users.update', $user) }}" method="POST">
-    @include('admin.users._form')
+    @include('users._form')
 </form>
 
 @endsection
